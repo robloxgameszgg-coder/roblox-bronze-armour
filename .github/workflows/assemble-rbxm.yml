@@ -1,0 +1,19 @@
+name: Assemble Roblox armour
+on:
+  push:
+    paths: [".github/workflows/assemble-rbxm.yml"]
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble model
+        run: |
+          cat upload_parts/part_*.txt | base64 -d | gzip -d > BronzeArmour_BlenderNative.rbxm
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -r upload_parts
+          git add BronzeArmour_BlenderNative.rbxm
+          git commit -m 'Add Blender-derived Roblox armour' && git push
